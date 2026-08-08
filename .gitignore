@@ -1,0 +1,11 @@
+# This repository contains plans and redacted templates only.
+.env
+.env.*
+!.env.example
+honcho.json
+*.token
+*.jwt
+*.tar.gz
+backups/
+staging/hermes-home/
+
