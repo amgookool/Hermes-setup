@@ -1,0 +1,43 @@
+{
+  "baseUrl": "https://honcho.<tailnet-name>.ts.net",
+  "writeFrequency": "async",
+  "recallMode": "hybrid",
+  "contextTokens": 2000,
+  "dialecticReasoningLevel": "low",
+  "dialecticCadence": 3,
+  "dialecticDepth": 1,
+  "hosts": {
+    "hermes": {
+      "enabled": true,
+      "apiKey": "REPLACE_WITH_PERSONAL_WORKSPACE_SCOPED_JWT",
+      "workspace": "adrian-personal",
+      "peerName": "adrian",
+      "aiPeer": "personal",
+      "sessionStrategy": "global"
+    },
+    "hermes_dolphin": {
+      "enabled": true,
+      "apiKey": "REPLACE_WITH_DOLPHIN_WORKSPACE_SCOPED_JWT",
+      "workspace": "org-dolphin",
+      "peerName": "adrian",
+      "aiPeer": "dolphin",
+      "sessionStrategy": "per-repo"
+    },
+    "hermes_synap": {
+      "enabled": true,
+      "apiKey": "REPLACE_WITH_SYNAP_WORKSPACE_SCOPED_JWT",
+      "workspace": "org-synap",
+      "peerName": "adrian",
+      "aiPeer": "synap",
+      "sessionStrategy": "per-repo"
+    },
+    "hermes_hygeia": {
+      "enabled": true,
+      "apiKey": "REPLACE_WITH_HYGEIA_WORKSPACE_SCOPED_JWT",
+      "workspace": "org-hygeia-tt",
+      "peerName": "adrian",
+      "aiPeer": "hygeia",
+      "sessionStrategy": "per-repo"
+    }
+  }
+}

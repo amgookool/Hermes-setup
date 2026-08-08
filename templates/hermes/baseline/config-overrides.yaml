@@ -1,0 +1,8 @@
+# Merge these reviewed values into each newly generated profile config.
+skills:
+  guard_agent_created: true
+  write_approval: true
+
+curator:
+  enabled: false
+
