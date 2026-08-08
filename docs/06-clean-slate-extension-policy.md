@@ -50,6 +50,10 @@ Reviewed hub exceptions:
 - `official/creative/blender-mcp`
 - `official/dogfood/adversarial-ux-test`
 - `skills-sh/nousresearch/hermes-agent/popular-web-designs`
+- `skills-sh/steipete/clawdis/notion`,
+- `official/autonomous-ai-agents/honcho`,
+- `skills-sh/google-labs-code/stitch-skills/design-md`
+- `skills-sh/nousresearch/hermes-agent/google-workspace`
 
 The scanner remains blocking by default. An operator may use `--force` only
 after reading the complete scan report and only when the exact identifier is

@@ -23,6 +23,10 @@ ALLOWED_HUB_SKILLS = {
     "official/creative/blender-mcp",
     "official/dogfood/adversarial-ux-test",
     "skills-sh/nousresearch/hermes-agent/popular-web-designs",
+    "skills-sh/steipete/clawdis/notion",
+    "official/autonomous-ai-agents/honcho",
+    "skills-sh/google-labs-code/stitch-skills/design-md",
+    "skills-sh/nousresearch/hermes-agent/google-workspace"
 }
 
 
