@@ -17,6 +17,14 @@ ALLOWED_LOCAL_SKILLS = {
     "hygeiarx-product-context",
 }
 
+# Hub installs remain denied by default. Each exception is pinned to the full
+# resolver identifier so a same-named skill from another registry does not pass.
+ALLOWED_HUB_SKILLS = {
+    "official/creative/blender-mcp",
+    "official/dogfood/adversarial-ux-test",
+    "skills-sh/nousresearch/hermes-agent/popular-web-designs",
+}
+
 
 def skill_name(path: Path) -> str:
     text = path.read_text(encoding="utf-8", errors="replace")[:4000]
@@ -50,10 +58,15 @@ def inspect_home(home: Path) -> list[str]:
     if lock_path.exists():
         lock = json.loads(lock_path.read_text(encoding="utf-8"))
         installed = lock.get("installed", {})
-        if installed:
+        unapproved_hub_skills = {
+            name: item
+            for name, item in installed.items()
+            if item.get("identifier") not in ALLOWED_HUB_SKILLS
+        }
+        if unapproved_hub_skills:
             failures.append(
-                f"{home}: hub-installed skills present: "
-                + ", ".join(sorted(installed))
+                f"{home}: unapproved hub-installed skills present: "
+                + ", ".join(sorted(unapproved_hub_skills))
             )
         for item in installed.values():
             install_path = item.get("install_path")

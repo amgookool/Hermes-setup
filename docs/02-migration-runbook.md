@@ -9,7 +9,7 @@ date: 2026-08-07
 Do not delete or overwrite the current Hermes home during this process.
 
 The replacement must satisfy the clean-slate policy in
-`06-clean-slate-extension-policy.md`: no hub/registry skills, no user-installed
+`06-clean-slate-extension-policy.md`: no unreviewed hub/registry skills, no user-installed
 plugins, no legacy local skills, and no automatic skill creation or curation.
 
 ## Phase 0 — security gate

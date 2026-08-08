@@ -16,11 +16,20 @@ The clean home is live at `~/.hermes`.
 - Legacy profiles were not imported.
 - Legacy aliases were archived and replaced by `dolphin`, `synap`, and
   `hygeia`.
-- There are no hub-installed skills or registered/user plugin directories.
+- Hub skills are denied by default; reviewed exceptions are pinned by full
+  resolver identifier. There are no registered/user plugin directories.
 - Bundled vendor plugins remain part of the official runtime and are not
   user-enabled.
 - Automatic curation is disabled and agent-created skill writes require
   approval.
+
+The live Hermes skill guard has a narrow local exception for
+`skills-sh/nousresearch/hermes-agent/popular-web-designs`: its dangerous verdict
+still blocks a normal install, while an explicit `--force` is accepted for that
+exact resolver identifier. Other dangerous community skills remain
+non-bypassable. The reproducible vendor delta is stored at
+`server-patches/hermes/allow-forced-dangerous-skill-install.patch`; re-check and
+reapply it after Hermes updates if upstream has not adopted equivalent behavior.
 
 Reviewed local skills:
 

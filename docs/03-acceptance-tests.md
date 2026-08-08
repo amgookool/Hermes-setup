@@ -30,7 +30,7 @@ date: 2026-08-07
 
 - `scripts/verify_clean_baseline.py` prints `CLEAN BASELINE: PASS` for the new
   Hermes home and every profile home.
-- No hub-installed skill is present, regardless of whether its catalog labels it
+- No unreviewed hub-installed skill is present, regardless of whether its catalog labels it
   community or official.
 - No registered user plugin, orphan plugin directory, or desktop plugin file is
   present.

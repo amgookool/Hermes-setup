@@ -62,7 +62,8 @@ separate; portable behavior belongs in skills, not shared employer memory.
 - [Existing extension inventory](docs/07-extension-inventory.md)
 - [Implementation report](docs/08-implementation-report.md)
 - `scripts/preflight.sh`: read-only local/Honcho preflight checks
-- `scripts/verify_clean_baseline.py`: verifies that no hub skills or user plugins remain
+- `scripts/verify_clean_baseline.py`: verifies that only explicitly reviewed
+  hub skills remain and that no user plugins are present
 
 ## Templates
 

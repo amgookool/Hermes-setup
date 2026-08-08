@@ -13,13 +13,16 @@ The rebuilt Hermes installation permits only:
 1. the official Hermes runtime and capabilities shipped in its repository;
 2. bundled provider/platform plugins required by the selected configuration;
 3. the bundled Honcho memory provider;
-4. explicitly approved first-party skills authored for Adrian in this workspace.
+4. explicitly approved first-party skills authored for Adrian in this workspace;
+5. narrowly reviewed hub skills whose full resolver identifiers are allowlisted
+   in the baseline verifier.
 
 Everything else is removed or left unavailable.
 
 ## Disallowed
 
-- Skills installed from skills.sh, ClawHub, LobeHub, GitHub, or any other hub.
+- Hub skills that have not been reviewed and allowlisted by full resolver
+  identifier.
 - Hub entries labeled `official` but installed into `.hub/lock.json`; the clean
   baseline does not depend on registry state at all.
 - User-installed Git/native plugins.
@@ -41,6 +44,17 @@ Initial allowlist:
 
 Additional Dolphin/Synap/Hygeia skills must be reviewed, copied into this
 repository, and added to the allowlist before installation.
+
+Reviewed hub exceptions:
+
+- `official/creative/blender-mcp`
+- `official/dogfood/adversarial-ux-test`
+- `skills-sh/nousresearch/hermes-agent/popular-web-designs`
+
+The scanner remains blocking by default. An operator may use `--force` only
+after reading the complete scan report and only when the exact identifier is
+also allowlisted for its verdict. This does not turn off scanning or create a
+wildcard trust rule.
 
 ## Bundled Hermes content
 
@@ -74,6 +88,7 @@ curator:
 Also:
 
 - never run `hermes skills install` without an explicit reviewed change;
+- use `--force` only for a reviewed, full resolver identifier;
 - never run `hermes plugins install` in production profiles;
 - keep plugin/skill installation out of SOUL instructions;
 - review the extension audit after every Hermes update.
@@ -97,10 +112,9 @@ Also:
 A profile is clean only when:
 
 - `hermes plugins list --user --json` returns an empty list;
-- every profile's `.hub/lock.json` has no installed entries;
+- every entry in `.hub/lock.json` is on the reviewed hub allowlist;
 - every local skill is on the reviewed allowlist;
 - every profile has curator disabled and skill-write approval enabled;
 - no legacy profile, plugin directory, skill bundle, token cache, or cron state
   was imported; and
 - only the intended provider/platform plugins activate at runtime.
-

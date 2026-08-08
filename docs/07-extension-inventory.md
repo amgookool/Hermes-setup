@@ -44,7 +44,7 @@ Counts observed:
 | hygeia-brand-architect | 1 |
 | project-manager | 12 |
 
-The clean baseline removes all hub-installed entries, including hub entries
+The clean baseline removes all unreviewed hub-installed entries, including hub entries
 labeled official.
 
 ## Legacy local skills

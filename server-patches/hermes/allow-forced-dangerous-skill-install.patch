@@ -1,0 +1,74 @@
+diff --git a/tools/skills_guard.py b/tools/skills_guard.py
+--- a/tools/skills_guard.py
++++ b/tools/skills_guard.py
+@@ -52,4 +52,10 @@ TRUSTED_REPOS = {
+     "NVIDIA/skills",
+ }
+ 
++# Exact community sources whose dangerous verdict has been manually reviewed.
++# These remain blocked by default and require an explicit --force per install.
++FORCE_DANGEROUS_INSTALL_ALLOWLIST = {
++    "skills-sh/nousresearch/hermes-agent/popular-web-designs",
++}
++
+ INSTALL_POLICY = {
+@@ -789,7 +795,11 @@ def should_allow_install(result: ScanResult, force: bool = False) -> Tuple[bool,
+     if decision == "allow":
+         return True, f"Allowed ({result.trust_level} source, {result.verdict} verdict)"
+ 
+-    if force and not (result.verdict == "dangerous" and result.trust_level in ("community", "trusted")):
++    force_allowed = (
++        result.verdict != "dangerous"
++        or result.source in FORCE_DANGEROUS_INSTALL_ALLOWLIST
++    )
++    if force and force_allowed:
+         return True, (
+             f"Force-installed despite {result.verdict} verdict "
+             f"({len(result.findings)} findings)"
+@@ -803,10 +813,15 @@ def should_allow_install(result: ScanResult, force: bool = False) -> Tuple[bool,
+         )
+ 
+     # Dangerous verdicts cannot be overridden by --force (community/trusted);
+-    # other blocks can.
++    # other blocks and exact reviewed exceptions can.
+     if result.verdict == "dangerous" and result.trust_level in ("community", "trusted"):
++        if result.source in FORCE_DANGEROUS_INSTALL_ALLOWLIST:
++            return False, (
++                f"Blocked ({result.trust_level} source + dangerous verdict, "
++                f"{len(result.findings)} findings). Use --force for this reviewed source."
++            )
+         return False, (
+             f"Blocked ({result.trust_level} source + dangerous verdict, "
+-            f"{len(result.findings)} findings). --force does not override a dangerous verdict."
++            f"{len(result.findings)} findings). Source is not allowlisted for a dangerous --force override."
+         )
+     return False, (
+@@ -818,6 +833,6 @@ def should_allow_install(result: ScanResult, force: bool = False) -> Tuple[bool,
+ 
+ 
+-def format_scan_report(result: ScanResult) -> str:
++def format_scan_report(result: ScanResult, force: bool = False) -> str:
+     """
+     Format a scan result as a human-readable report string.
+ 
+@@ -842,7 +857,7 @@ def format_scan_report(result: ScanResult) -> str:
+ 
+         lines.append("")
+ 
+-    allowed, reason = should_allow_install(result)
++    allowed, reason = should_allow_install(result, force=force)
+     if allowed is True:
+         status = "ALLOWED"
+     elif allowed is None:
+diff --git a/hermes_cli/skills_hub.py b/hermes_cli/skills_hub.py
+--- a/hermes_cli/skills_hub.py
++++ b/hermes_cli/skills_hub.py
+@@ -664,7 +664,7 @@ def do_install(identifier: str, category: str = "", force: bool = False,
+         source_url=source_url_for_bundle(bundle),
+         cache_dir=HUB_DIR / "scan-cache",
+     )
+-    c.print(format_scan_report(result))
++    c.print(format_scan_report(result, force=force))
+     freshness = "fresh" if scan_provenance["fresh"] else "cached"
+     c.print(
+         f"[dim]Scan provenance: {freshness}; scanner "
