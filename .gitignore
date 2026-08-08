@@ -8,4 +8,4 @@ honcho.json
 *.tar.gz
 backups/
 staging/hermes-home/
-
+.DS_Store
